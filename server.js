@@ -42,10 +42,12 @@ ${message}
         await transporter.sendMail(mailOptions);
         return res.status(200).json({ success: true });
     } catch (error) {
-        return res.status(500).json({ error: "Email failed to send." });
-    }
+		console.error("EMAIL ERROR:", error);
+		return res.status(500).json({ error: "Email failed to send." });
+	}
 });
 
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on port ${PORT}`);
 });
+
